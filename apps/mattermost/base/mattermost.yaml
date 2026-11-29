@@ -640,7 +640,7 @@ spec:
     nodeSelector:
       kubernetes.io/arch: amd64
   # size: 100users
-  version: 11.11.4
+  version: 11.11.5
   volumeMounts:
   - mountPath: /certs
     name: certificates
