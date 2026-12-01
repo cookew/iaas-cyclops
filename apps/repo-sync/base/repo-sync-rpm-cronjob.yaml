@@ -27,7 +27,7 @@ spec:
             - bash
             - -c
             - "cp -v /usr/lib/sysimage/rpm/{.r*,*} /rpm/"
-            image: registry.wcooke.me:5000/repo-sync/rpm:0.0.1
+            image: quay.io/cookewe/repo-sync/rpm:latest
             imagePullPolicy: Always
             name: rpm-db-permission-fix
             resources:

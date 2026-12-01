@@ -166,7 +166,7 @@ spec:
             command:
             - /bin/bash
             - -c
-            image: registry.wcooke.me:5000/repo-sync-iso/repo-sync-iso:1
+            image: quay.io/cookewe/repo-sync/rocky-iso-sync:latest
             imagePullPolicy: Always
             # livenessProbe:
             #   httpGet:
