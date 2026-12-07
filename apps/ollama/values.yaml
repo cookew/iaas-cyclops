@@ -39,7 +39,7 @@ ollama:
     # - qwen3-vl:8b
     - qwen3.8:27b
     - qwen3.8:27b-mlx
-    - qwen4:35b-a3b-nvfp4
+    # - qwen4:35b-a3b-nvfp4
 
     # -- List of models to load in memory at container startup
     # run:
