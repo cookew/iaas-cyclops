@@ -106,6 +106,7 @@ spec:
       # - name: pulp
       # - name: tempo
       # - name: tempo-kafka
+      # - name: vllm
 
       # These are archived
       # - name: argo-workflows

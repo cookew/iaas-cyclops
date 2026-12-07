@@ -1,0 +1,113 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: vllm
+  name: vllm
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: vllm
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: vllm
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - vllm
+        - serve
+        - unsloth/Qwen4-35B-A3B-GGUF:UD-Q3_K_XL
+        - --tokenizer Qwen/Qwen4-35B-A3B
+        - --gpu-memory-utilization=0.98
+        #- --dtype=auto
+        - --trust-remote-code
+        - --enable-prefix-caching
+        - --tensor-parallel-size=1
+        - --max-model-len=auto
+        - --disable-flashinfer-autotune
+        - --kv-cache-dtype=fp8
+        - --attention-config.indexer_kv_dtype=fp8
+        - --enable-auto-tool-choice
+        - --tool-call-parser=qwen4
+        - --reasoning-parser=qwen4
+        - --speculative-config={"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}
+        # - --allowed-origins '["*"]'
+        env:
+        - name: VLLM_PORT
+          value: "8000"
+        - name: VLLM_USE_RUST_FRONTEND
+          value: "1"
+        image: vllm/vllm-openai:qwen4
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8000
+          initialDelaySeconds: 60
+          periodSeconds: 10
+        name: vllm
+        ports:
+        - containerPort: 8000
+          name: http
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          failureThreshold: 20
+        resources:
+          limits:
+            cpu: 12000m
+            memory: 128Gi
+            nvidia.com/gpu: "1"
+          requests:
+            cpu: 1200m
+            memory: 32Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /root/.cache
+          name: vllm-cache
+        - mountPath: /models
+          name: vllm-models
+        - mountPath: /root/.config
+          name: root-config
+        - mountPath: /tmp
+          name: tmp
+      nodeSelector:
+        kubernetes.io/hostname: amd64-1
+      restartPolicy: Always
+      securityContext:
+        fsGroup: 0
+        runAsGroup: 0
+        runAsUser: 0
+        runAsNonRoot: false
+        seccompProfile:
+          type: RuntimeDefault
+      # tolerations:
+      # - effect: NoSchedule
+      #   key: nvidia.com/gpu
+      #   operator: Exists
+      volumes:
+      - name: vllm-cache
+        persistentVolumeClaim:
+          claimName: vllm-cache
+      - name: vllm-models
+        persistentVolumeClaim:
+          claimName: vllm-models
+      - name: root-config
+        emptyDir: {}
+      - name: tmp
+        emptyDir: {}

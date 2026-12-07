@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    cert-manager.io/cluster-issuer: cookes-issuer
+    cert-manager.io/duration: 760h0m0s
+    ingress.cilium.io/force-https: disabled
+  name: vllm
+spec:
+  ingressClassName: cilium
+  rules:
+  - host: vllm.apps.wcooke.me
+    http:
+      paths:
+      - backend:
+          service:
+            name: vllm
+            port:
+              number: 11434
+        path: /
+        pathType: Prefix
+  tls:
+  - hosts:
+    - vllm.apps.wcooke.me
+    secretName: vllm-ingress-tls
