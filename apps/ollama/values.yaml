@@ -1,5 +1,8 @@
 # https://github.com/otwld/ollama-helm/blob/main/values.yaml
 
+image:
+  tag: 0.40.21
+
 ollama:
   port: 11434
 
@@ -34,13 +37,15 @@ ollama:
     # - qwen3.5:9b
     # - qwen3.5:27b
     # - qwen3-vl:8b
+    - qwen3.8:27b
+    - qwen3.8:27b-mlx
     - qwen4:35b-a3b-nvfp4
 
     # -- List of models to load in memory at container startup
     # run:
     #  - llama2
     #  - mistral
-    run:
+    run: []
     # - codellama:7b
     # - codellama:70b
     # - gemma4:e4b-mlx
@@ -53,7 +58,7 @@ ollama:
     # - qwen3.5:9b
     # - qwen3.5:27b
     # - qwen3-vl:8b
-    - qwen4:35b-a3b-nvfp4
+    # - qwen4:35b-a3b-nvfp4
 
     # -- List of models to create at container startup, there are two options
     # 1. Create a raw model
