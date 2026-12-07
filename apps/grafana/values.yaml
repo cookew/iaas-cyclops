@@ -320,3 +320,9 @@ sidecar:
     #   mountPath: /var/lib/grafana/plugins
     #   readOnly: false
     searchNamespace: ALL
+  repositories:
+    enabled: false
+    extraMounts:
+    - name: ca-certificates
+      mountPath: /etc/ssl/certs
+    searchNamespace: ALL
