@@ -4,7 +4,7 @@ set -eou pipefail
 
 REGISTRY=registry.wcooke.me:5000
 REPO=cyberchef
-VERSION=11.6.0
+VERSION=11.7.0
 
 podman buildx prune --all --force
 podman build -t ${REGISTRY}/${REPO}:${VERSION} .
