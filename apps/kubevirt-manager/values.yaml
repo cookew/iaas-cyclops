@@ -55,11 +55,6 @@ ingress:
     forecastle.stakater.com/group: Apps
     forecastle.stakater.com/icon: https://kubevirt.apps.iaas.wcooke.me/assets/logo-transparent.png
     forecastle.stakater.com/network-restricted: "true"
-    kube-landing.io/description: Virtualization Management Interface
-    kube-landing.io/group: Apps
-    kube-landing.io/icon: https://kubevirt.apps.iaas.wcooke.me/favicon.ico
-    kube-landing.io/listed: "true"
-    kube-landing.io/title: KubeVirt Manager
   tls: true
   extraTls:
   - hosts:
