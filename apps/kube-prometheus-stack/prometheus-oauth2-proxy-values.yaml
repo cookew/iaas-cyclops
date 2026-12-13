@@ -195,6 +195,11 @@ ingress:
     forecastle.stakater.com/icon: https://prometheus.apps.iaas.wcooke.me/favicon.svg
     forecastle.stakater.com/network-restricted: "true"
     ingress.cilium.io/tls-passthrough: enabled
+    kube-landing.io/description: Observability metrics
+    kube-landing.io/group: Observability
+    kube-landing.io/icon: https://prometheus.apps.iaas.wcooke.me/favicon.svg
+    kube-landing.io/listed: "true"
+    kube-landing.io/title: Prometheus
   className: cilium
   enabled: true
   hosts:

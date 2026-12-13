@@ -9,6 +9,11 @@ metadata:
     forecastle.stakater.com/group: Apps
     forecastle.stakater.com/icon: https://cyberchef.apps.iaas.wcooke.me/images/cyberchef-128x128.png
     forecastle.stakater.com/network-restricted: "false"
+    kube-landing.io/description: The Cyber Swiss Army Knife
+    kube-landing.io/group: Apps
+    kube-landing.io/icon: https://cyberchef.apps.iaas.wcooke.me/images/cyberchef-128x128.png
+    kube-landing.io/listed: "true"
+    kube-landing.io/title: CyberChef
 spec:
   ingressClassName: cilium
   rules:

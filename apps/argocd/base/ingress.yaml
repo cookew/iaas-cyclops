@@ -9,6 +9,11 @@ metadata:
     forecastle.stakater.com/group: Kubernetes
     forecastle.stakater.com/icon: https://argocd.apps.iaas.wcooke.me/assets/images/logo.png
     forecastle.stakater.com/network-restricted: "true"
+    kube-landing.io/description: GitOps Dashboard
+    kube-landing.io/group: Kubernetes
+    kube-landing.io/icon: https://argocd.apps.iaas.wcooke.me/assets/images/logo.png
+    kube-landing.io/listed: "true"
+    kube-landing.io/title: ArgoCD
   name: argocd-server
 spec:
   ingressClassName: cilium

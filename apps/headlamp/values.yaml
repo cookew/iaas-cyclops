@@ -81,6 +81,11 @@ ingress:
     forecastle.stakater.com/group: Kubernetes
     forecastle.stakater.com/icon: https://headlamp.apps.iaas.wcooke.me/apple-touch-icon.png
     forecastle.stakater.com/network-restricted: "true"
+    kube-landing.io/description: UI for Kubernetes
+    kube-landing.io/group: Kubernetes
+    kube-landing.io/icon: https://headlamp.apps.iaas.wcooke.me/apple-touch-icon.png
+    kube-landing.io/listed: "true"
+    kube-landing.io/title: Headlamp
   enabled: true
   hosts:
   - host: headlamp.apps.iaas.wcooke.me

@@ -179,6 +179,11 @@ gitlab:
         forecastle.stakater.com/group: Apps
         forecastle.stakater.com/icon: https://gitlab.apps.iaas.wcooke.me/-/pwa-icons/logo-192.png
         forecastle.stakater.com/network-restricted: "true"
+        kube-landing.io/description: Git Repository Management
+        kube-landing.io/group: Apps
+        kube-landing.io/icon: https://gitlab.apps.iaas.wcooke.me/-/pwa-icons/logo-192.png
+        kube-landing.io/listed: "true"
+        kube-landing.io/title: GitLab
       tls:
         secretName: gitlab-webservice-tls
 

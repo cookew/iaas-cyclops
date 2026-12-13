@@ -9,6 +9,11 @@ metadata:
     # forecastle.stakater.com/icon: https://repo.apps.iaas.wcooke.me/logo.png
     forecastle.stakater.com/network-restricted: "false"
     ingress.cilium.io/tls-passthrough: enabled
+    kube-landing.io/description: Repository Synchronization Tool
+    kube-landing.io/group: Apps
+    kube-landing.io/icon: https://repo.apps.iaas.wcooke.me/logo.png
+    kube-landing.io/listed: "true"
+    kube-landing.io/title: Repo
   name: repo
 spec:
   ingressClassName: cilium

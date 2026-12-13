@@ -149,6 +149,11 @@ api:
       forecastle.stakater.com/group: Kubernetes
       forecastle.stakater.com/icon: https://kargo.apps.iaas.wcooke.me/kargo-logo-head-only.png
       forecastle.stakater.com/network-restricted: "true"
+      kube-landing.io/description: GitOps Promotions
+      kube-landing.io/group: Kubernetes
+      kube-landing.io/icon: https://kargo.apps.iaas.wcooke.me/kargo-logo-head-only.png
+      kube-landing.io/listed: "true"
+      kube-landing.io/title: Kargo
     ingressClassName: cilium
     tls:
       enabled: true

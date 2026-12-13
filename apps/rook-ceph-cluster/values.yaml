@@ -255,6 +255,11 @@ ingress:
       forecastle.stakater.com/group: Kubernetes
       forecastle.stakater.com/icon: https://ceph.apps.iaas.wcooke.me/assets/Ceph_Logo.svg
       forecastle.stakater.com/network-restricted: "true"
+      kube-landing.io/description: Storage
+      kube-landing.io/group: Kubernetes
+      kube-landing.io/icon: https://ceph.apps.iaas.wcooke.me/assets/Ceph_Logo.svg
+      kube-landing.io/listed: "true"
+      kube-landing.io/title: Ceph
     host:
       name: ceph.apps.iaas.wcooke.me
       path: /

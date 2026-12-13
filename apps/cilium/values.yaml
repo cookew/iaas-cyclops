@@ -102,6 +102,11 @@ hubble:
         forecastle.stakater.com/group: Observability
         forecastle.stakater.com/icon: https://hubble.apps.iaas.wcooke.me/favicon.ico
         forecastle.stakater.com/network-restricted: "true"
+        kube-landing.io/description: Network Observability Dashboard
+        kube-landing.io/group: Observability
+        kube-landing.io/icon: https://hubble.apps.iaas.wcooke.me/favicon.ico
+        kube-landing.io/listed: "true"
+        kube-landing.io/title: Hubble
       className: cilium
       enabled: false
       hosts:

@@ -9,6 +9,11 @@ metadata:
     forecastle.stakater.com/group: AI
     forecastle.stakater.com/icon: https://agentgateway.apps.iaas.wcooke.me/ui/favicon.svg
     forecastle.stakater.com/network-restricted: "true"
+    kube-landing.io/description: Proxy for AI Agents
+    kube-landing.io/group: AI
+    kube-landing.io/icon: https://agentgateway.apps.iaas.wcooke.me/ui/favicon.svg
+    kube-landing.io/listed: "true"
+    kube-landing.io/title: Agentgateway Proxy
   name: agentgateway
 spec:
   ingressClassName: cilium

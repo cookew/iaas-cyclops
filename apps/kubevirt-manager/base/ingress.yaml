@@ -8,6 +8,11 @@ metadata:
     forecastle.stakater.com/group: Apps
     forecastle.stakater.com/icon: https://kubevirt.apps.iaas.wcooke.me/favicon.ico
     forecastle.stakater.com/network-restricted: "true"
+    kube-landing.io/description: Virtualization Management Interface
+    kube-landing.io/group: Apps
+    kube-landing.io/icon: https://kubevirt.apps.iaas.wcooke.me/favicon.ico
+    kube-landing.io/listed: "true"
+    kube-landing.io/title: KubeVirt Manager
   name: kubevirt-manager
 spec:
   ingressClassName: cilium

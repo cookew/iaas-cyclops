@@ -95,6 +95,11 @@ ingress:
     forecastle.stakater.com/icon: https://guacamole.apps.iaas.wcooke.me/images/guac-tricolor.svg
     forecastle.stakater.com/network-restricted: "true"
     forecastle.stakater.com/url: https://guacamole.apps.iaas.wcooke.me
+    kube-landing.io/description: Remote Desktop Gateway
+    kube-landing.io/group: Apps
+    kube-landing.io/icon: https://guacamole.apps.iaas.wcooke.me/images/guac-tricolor.svg
+    kube-landing.io/listed: "true"
+    kube-landing.io/title: Guacamole
   hosts:
   - host: guacamole.apps.iaas.wcooke.me
     paths:

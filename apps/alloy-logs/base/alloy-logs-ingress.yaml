@@ -8,6 +8,11 @@ metadata:
     forecastle.stakater.com/group: Observability
     forecastle.stakater.com/icon: https://alloy-logs.apps.iaas.wcooke.me/favicon.ico
     forecastle.stakater.com/network-restricted: "false"
+    kube-landing.io/description: Observability Dashboard
+    kube-landing.io/group: Observability
+    kube-landing.io/icon: https://alloy-logs.apps.iaas.wcooke.me/favicon.ico
+    kube-landing.io/listed: "true"
+    kube-landing.io/title: Alloy Logs
   name: alloy-ui
 spec:
   ingressClassName: cilium

@@ -10,6 +10,11 @@ metadata:
     # forecastle.stakater.com/icon: https://whoami.apps.iaas.wcooke.me/images/apple-touch-icon.png
     # forecastle.stakater.com/network-restricted: "true"
     # ingress.cilium.io/tls-passthrough: enabled
+    kube-landing.io/description: Simple HTTP Echo Service
+    kube-landing.io/group: Apps
+    kube-landing.io/icon: https://whoami.apps.iaas.wcooke.me/images/apple-touch-icon.png
+    kube-landing.io/listed: "true"
+    kube-landing.io/title: Who Am I
 spec:
   ingressClassName: cilium
   rules:

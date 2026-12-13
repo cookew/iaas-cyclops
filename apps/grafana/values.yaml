@@ -196,6 +196,11 @@ ingress:
     forecastle.stakater.com/group: Observability
     forecastle.stakater.com/icon: https://grafana.apps.iaas.wcooke.me/public/img/grafana_icon.svg
     forecastle.stakater.com/network-restricted: "true"
+    kube-landing.io/description: Observability Dashboard
+    kube-landing.io/group: Apps
+    kube-landing.io/icon: https://grafana.apps.iaas.wcooke.me/public/img/grafana_icon.svg
+    kube-landing.io/listed: "true"
+    kube-landing.io/title: Grafana
   enabled: true
   hosts:
   - grafana.apps.iaas.wcooke.me

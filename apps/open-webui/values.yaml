@@ -53,6 +53,11 @@ ingress:
     forecastle.stakater.com/group: Apps
     forecastle.stakater.com/icon: https://open-webui.apps.iaas.wcooke.me/static/favicon.svg
     forecastle.stakater.com/network-restricted: "true"
+    kube-landing.io/description: AI Chat Interface
+    kube-landing.io/group: Apps
+    kube-landing.io/icon: https://open-webui.apps.iaas.wcooke.me/static/favicon.svg
+    kube-landing.io/listed: "true"
+    kube-landing.io/title: Open WebUI
   host: open-webui.apps.iaas.wcooke.me
   tls: true
   existingSecret: open-webui-ingress

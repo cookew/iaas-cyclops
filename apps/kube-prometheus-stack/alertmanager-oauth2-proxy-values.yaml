@@ -195,6 +195,11 @@ ingress:
     forecastle.stakater.com/icon: https://alertmanager.apps.iaas.wcooke.me/favicon.ico
     forecastle.stakater.com/network-restricted: "true"
     ingress.cilium.io/tls-passthrough: enabled
+    kube-landing.io/description: Observability alerting
+    kube-landing.io/group: Observability
+    kube-landing.io/icon: https://alertmanager.apps.iaas.wcooke.me/favicon.ico
+    kube-landing.io/listed: "true"
+    kube-landing.io/title: Alertmanager
   className: cilium
   enabled: true
   hosts:

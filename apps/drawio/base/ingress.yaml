@@ -9,6 +9,11 @@ metadata:
     forecastle.stakater.com/group: Apps
     forecastle.stakater.com/icon: https://drawio.apps.iaas.wcooke.me/images/apple-touch-icon.png
     # forecastle.stakater.com/network-restricted: "true"
+    kube-landing.io/description: Diagramming Tool
+    kube-landing.io/group: Apps
+    kube-landing.io/icon: https://drawio.apps.iaas.wcooke.me/images/apple-touch-icon.png
+    kube-landing.io/listed: "true"
+    kube-landing.io/title: DrawIO
 spec:
   ingressClassName: cilium
   rules:
