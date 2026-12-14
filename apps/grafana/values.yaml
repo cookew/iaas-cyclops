@@ -269,7 +269,6 @@ plugins:
 - grafana-lokioperational-app
 - grafana-assistant-app
 - tamirsuliman-weathermap-panel
-- integrationplumbers-nvidiadcgm-app
 - integrationplumbers-kubecost-datasource
 - hamedkarbasi93-kafka-datasource
 
