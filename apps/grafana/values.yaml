@@ -267,6 +267,7 @@ plugins:
 - grafana-github-datasource
 - grafana-llm-app
 - grafana-lokioperational-app
+- grafana-assistant-app
 
 # replicas: 2
 
