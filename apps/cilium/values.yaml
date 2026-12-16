@@ -25,10 +25,16 @@ dashboards:
   enabled: true
 
 devices:
+- enp1s0 # cp1,2,3
+- eno3np0 # 1 and 2
+- eno2np1 # 1 and 2
+- ens2f0 # 3
+- ens2f1 # 3
+- enp2s0f0 # 4
+- enp2s0f1 # 4
 - bond0
 - kube-mgmt
-- enp1s0
-- br0
+# - br0
 
 encryption:
   enabled: true
