@@ -5,5 +5,5 @@ metadata:
 spec:
   allowFirstLastIPs: "Yes"
   blocks:
-  - cidr: 10.42.41.128/25
+  - cidr: 10.42.41.129/25
   disabled: false
