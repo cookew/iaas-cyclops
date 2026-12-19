@@ -58,7 +58,7 @@ spec:
   - allowedRoutes:
       kinds:
       - group: agentgateway.dev
-        kind: AgentgatewayBackend
+        kind: AgentgatewayModel
       - group: gateway.networking.k8s.io
         kind: HTTPRoute
       namespaces:
@@ -67,18 +67,6 @@ spec:
     name: http
     port: 80
     protocol: HTTP
-  # - allowedRoutes:
-  #     kinds:
-  #     - group: agentgateway.dev
-  #       kind: AgentgatewayModel
-  #     - group: gateway.networking.k8s.io
-  #       kind: HTTPRoute
-  #     namespaces:
-  #       from: Same
-  #   hostname: ai.wcooke.me
-  #   name: http
-  #   port: 80
-  #   protocol: HTTP
 # ---
 # apiVersion: gateway.networking.k8s.io/v1
 # kind: HTTPRoute
