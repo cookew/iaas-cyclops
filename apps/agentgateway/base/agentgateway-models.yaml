@@ -2,7 +2,7 @@
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: ollama3.8
+  name: qwen3.8
 spec:
   hostnames:
   - ai.wcooke.me
@@ -16,7 +16,7 @@ spec:
   - backendRefs:
     - group: agentgateway.dev
       kind: AgentgatewayBackend
-      name: ollama3.8
+      name: qwen3.8
       namespace: agentgateway-system
       weight: 1
     # matches:
@@ -37,7 +37,7 @@ spec:
 # apiVersion: agentgateway.dev/v1alpha1
 # kind: AgentgatewayModel
 # metadata:
-#   name: ollama
+#   name: qwen3.8
 #   namespace: agentgateway-system
 # spec:
 #   baseURL: http://ollama.ollama.svc:11434
@@ -51,7 +51,7 @@ spec:
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayBackend
 metadata:
-  name: ollama3.8
+  name: qwen3.8
 spec:
   ai:
     provider:
