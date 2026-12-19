@@ -44,7 +44,7 @@ spec:
   - group: gateway.networking.k8s.io
     kind: ListenerSet
     name: agentgateway-proxy
-    sectionName: http
+    sectionName: https
   provider: Ollama
   match:
     model: qwen3
