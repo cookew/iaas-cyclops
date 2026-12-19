@@ -63,7 +63,7 @@ spec:
         kind: HTTPRoute
       namespaces:
         from: Same
-    hostname: ai.wcooke.me
+    hostname: agentgateway.wcooke.me
     name: http
     port: 80
     protocol: HTTP
