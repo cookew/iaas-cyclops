@@ -57,7 +57,7 @@ spec:
     provider:
       host: ollama.ollama.svc
       openai:
-        model: qwen3.8
+        model: qwen3.8:27b-mlx
       path: /v1/chat/completions
       # pathPrefix: /v1
       port: 11434
