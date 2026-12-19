@@ -39,27 +39,27 @@ kind: AgentgatewayModel
 metadata:
   name: qwen3
 spec:
-  baseURL: http://ollama.ollama.svc:11434
+  baseURL: http://ollama.ollama.svc:11434/v1
   parentRefs:
   - group: gateway.networking.k8s.io
     kind: ListenerSet
     name: agentgateway-proxy
     sectionName: http
   provider: Ollama
----
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
-metadata:
-  name: qwen3
-spec:
-  ai:
-    provider:
-      host: ollama.ollama.svc
-      openai:
-        model: qwen3.8:27b-mlx
-      path: /v1/chat/completions
-      # pathPrefix: /v1
-      port: 11434
+# ---
+# apiVersion: agentgateway.dev/v1alpha1
+# kind: AgentgatewayBackend
+# metadata:
+#   name: qwen3
+# spec:
+#   ai:
+#     provider:
+#       host: ollama.ollama.svc
+#       openai:
+#         model: qwen3.8:27b-mlx
+#       path: /v1/chat/completions
+#       # pathPrefix: /v1
+#       port: 11434
 # ---
 # apiVersion: agentgateway.dev/v1alpha1
 # kind: AgentgatewayBackend
