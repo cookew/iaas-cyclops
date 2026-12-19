@@ -11,7 +11,7 @@ spec:
     kind: ListenerSet
     name: agentgateway-proxy
     namespace: agentgateway-system
-    sectionName: https
+    sectionName: http
   rules:
   - backendRefs:
     - group: agentgateway.dev
