@@ -15,7 +15,7 @@ spec:
   rules:
   - backendRefs:
     - group: agentgateway.dev
-      kind: AgentgatewayModel
+      kind: AgentgatewayBackend
       name: qwen3
       namespace: agentgateway-system
       weight: 1
@@ -33,34 +33,34 @@ spec:
   #   - path:
   #       value: /ui
   #       type: PathPrefix
----
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
-metadata:
-  name: qwen3
-  namespace: agentgateway-system
-spec:
-  baseURL: http://ollama.ollama.svc:11434
-  parentRefs:
-  - group: gateway.networking.k8s.io
-    kind: ListenerSet
-    name: agentgateway-proxy
-    sectionName: http
-  provider: Ollama
----
+# ---
 # apiVersion: agentgateway.dev/v1alpha1
-# kind: AgentgatewayBackend
+# kind: AgentgatewayModel
 # metadata:
 #   name: qwen3
+#   namespace: agentgateway-system
 # spec:
-#   ai:
-#     provider:
-#       host: ollama.ollama.svc
-#       openai:
-#         model: qwen3.8:27b-mlx
-#       path: /v1/chat/completions
-#       # pathPrefix: /v1
-#       port: 11434
+#   baseURL: http://ollama.ollama.svc:11434
+#   parentRefs:
+#   - group: gateway.networking.k8s.io
+#     kind: ListenerSet
+#     name: agentgateway-proxy
+#     sectionName: http
+#   provider: Ollama
+---
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayBackend
+metadata:
+  name: qwen3
+spec:
+  ai:
+    provider:
+      host: ollama.ollama.svc
+      openai:
+        model: qwen3.8:27b-mlx
+      path: /v1/chat/completions
+      # pathPrefix: /v1
+      port: 11434
 # ---
 # apiVersion: agentgateway.dev/v1alpha1
 # kind: AgentgatewayBackend
