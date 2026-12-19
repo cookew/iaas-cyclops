@@ -46,6 +46,12 @@ spec:
     name: agentgateway-proxy
     sectionName: http
   provider: Ollama
+  match:
+    model: qwen3
+  policies:
+    transformations:
+    - field: model
+      expression: '"qwen3.8:27b-mlx"'
 # ---
 # apiVersion: agentgateway.dev/v1alpha1
 # kind: AgentgatewayBackend
