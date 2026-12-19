@@ -1,24 +1,24 @@
 
-apiVersion: gateway.networking.k8s.io/v1
-kind: HTTPRoute
-metadata:
-  name: qwen3
-spec:
-  hostnames:
-  - ai.wcooke.me
-  parentRefs:
-  - group: gateway.networking.k8s.io
-    kind: ListenerSet
-    name: agentgateway-proxy
-    namespace: agentgateway-system
-    sectionName: http
-  rules:
-  - backendRefs:
-    - group: agentgateway.dev
-      kind: AgentgatewayModel
-      name: qwen3
-      namespace: agentgateway-system
-      weight: 1
+# apiVersion: gateway.networking.k8s.io/v1
+# kind: HTTPRoute
+# metadata:
+#   name: qwen3
+# spec:
+#   hostnames:
+#   - ai.wcooke.me
+#   parentRefs:
+#   - group: gateway.networking.k8s.io
+#     kind: ListenerSet
+#     name: agentgateway-proxy
+#     namespace: agentgateway-system
+#     sectionName: http
+#   rules:
+#   - backendRefs:
+#     - group: agentgateway.dev
+#       kind: AgentgatewayModel
+#       name: qwen3
+#       namespace: agentgateway-system
+#       weight: 1
     # matches:
     # - path:
     #     value: /v1
