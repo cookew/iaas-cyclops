@@ -33,20 +33,19 @@ spec:
   #   - path:
   #       value: /ui
   #       type: PathPrefix
-# ---
-# apiVersion: agentgateway.dev/v1alpha1
-# kind: AgentgatewayModel
-# metadata:
-#   name: qwen3
-#   namespace: agentgateway-system
-# spec:
-#   baseURL: http://ollama.ollama.svc:11434
-#   parentRefs:
-#   - group: gateway.networking.k8s.io
-#     kind: ListenerSet
-#     name: agentgateway-proxy
-#     sectionName: http
-#   provider: Ollama
+---
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayModel
+metadata:
+  name: qwen3
+spec:
+  baseURL: http://ollama.ollama.svc:11434
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: ListenerSet
+    name: agentgateway-proxy
+    sectionName: http
+  provider: Ollama
 ---
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayBackend
@@ -66,7 +65,6 @@ spec:
 # kind: AgentgatewayBackend
 # metadata:
 #   name: ollama
-#   namespace: agentgateway-system
 # spec:
 #   ai:
 #     provider:
