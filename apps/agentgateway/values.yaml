@@ -83,3 +83,8 @@ monitoring:
     podMonitor:
       scrapeNativeHistograms: true
       scrapeClassicHistograms: false
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi

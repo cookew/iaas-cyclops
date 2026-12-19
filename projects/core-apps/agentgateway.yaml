@@ -16,14 +16,14 @@ spec:
     helm:
       skipCrds: false
     repoURL: cr.agentgateway.dev/charts
-    targetRevision: v1.6.0
+    targetRevision: v1.8.1
   - chart: agentgateway
     helm:
       skipCrds: false
       valueFiles:
       - $config/apps/agentgateway/values.yaml
     repoURL: cr.agentgateway.dev/charts
-    targetRevision: v1.6.0
+    targetRevision: v1.8.1
   - ref: config
     repoURL: git@github.com:cookew/iaas-cyclops.git
     targetRevision: main
