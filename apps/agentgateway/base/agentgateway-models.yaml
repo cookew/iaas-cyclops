@@ -15,7 +15,7 @@ spec:
   rules:
   - backendRefs:
     - group: agentgateway.dev
-      kind: AgentgatewayBackend
+      kind: AgentgatewayModel
       name: qwen3
       namespace: agentgateway-system
       weight: 1
