@@ -2,7 +2,7 @@
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayModel
 metadata:
-  name: qwen38
+  name: qwen38-https
 spec:
   baseURL: http://ollama.ollama.svc:11434/v1
   parentRefs:
@@ -21,7 +21,7 @@ spec:
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayModel
 metadata:
-  name: qwen38
+  name: qwen38-http
 spec:
   baseURL: http://ollama.ollama.svc:11434/v1
   parentRefs:
@@ -40,7 +40,7 @@ spec:
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayModel
 metadata:
-  name: qwen38mlx
+  name: qwen38mlx-https
 spec:
   baseURL: http://ollama.ollama.svc:11434/v1
   parentRefs:
@@ -59,7 +59,7 @@ spec:
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayModel
 metadata:
-  name: qwen38mlx
+  name: qwen38mlx-http
 spec:
   baseURL: http://ollama.ollama.svc:11434/v1
   parentRefs:
