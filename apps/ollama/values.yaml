@@ -1,7 +1,7 @@
 # https://github.com/otwld/ollama-helm/blob/main/values.yaml
 
-image:
-  tag: 0.40.21
+# image:
+#   tag: 0.40.21
 
 ollama:
   port: 11434
