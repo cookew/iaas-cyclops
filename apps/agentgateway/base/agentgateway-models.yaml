@@ -1,8 +1,83 @@
----
+# apiVersion: agentgateway.dev/v1alpha1
+# kind: AgentgatewayModel
+# metadata:
+#   name: qwen38-https
+# spec:
+#   baseURL: http://ollama.ollama.svc:11434/v1
+#   parentRefs:
+#   - group: gateway.networking.k8s.io
+#     kind: ListenerSet
+#     name: agentgateway-proxy
+#     sectionName: https
+#   provider: Ollama
+#   match:
+#     model: qwen38
+#   policies:
+#     transformations:
+#     - field: model
+#       expression: '"qwen3.8:27b"'
+# ---
+# apiVersion: agentgateway.dev/v1alpha1
+# kind: AgentgatewayModel
+# metadata:
+#   name: qwen38-http
+# spec:
+#   baseURL: http://ollama.ollama.svc:11434/v1
+#   parentRefs:
+#   - group: gateway.networking.k8s.io
+#     kind: ListenerSet
+#     name: agentgateway-proxy
+#     sectionName: http
+#   provider: Ollama
+#   match:
+#     model: qwen38
+#   policies:
+#     transformations:
+#     - field: model
+#       expression: '"qwen3.8:27b"'
+# ---
+# apiVersion: agentgateway.dev/v1alpha1
+# kind: AgentgatewayModel
+# metadata:
+#   name: qwen38mlx-https
+# spec:
+#   baseURL: http://ollama.ollama.svc:11434/v1
+#   parentRefs:
+#   - group: gateway.networking.k8s.io
+#     kind: ListenerSet
+#     name: agentgateway-proxy
+#     sectionName: https
+#   provider: Ollama
+#   match:
+#     model: qwen38mlx
+#   policies:
+#     transformations:
+#     - field: model
+#       expression: '"qwen3.8:27b-mlx"'
+# ---
+# apiVersion: agentgateway.dev/v1alpha1
+# kind: AgentgatewayModel
+# metadata:
+#   name: qwen38mlx-http
+# spec:
+#   baseURL: http://ollama.ollama.svc:11434/v1
+#   parentRefs:
+#   - group: gateway.networking.k8s.io
+#     kind: ListenerSet
+#     name: agentgateway-proxy
+#     sectionName: http
+#   provider: Ollama
+#   match:
+#     model: qwen38mlx
+#   policies:
+#     transformations:
+#     - field: model
+#       expression: '"qwen3.8:27b-mlx"'
+# ---
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayModel
 metadata:
-  name: qwen38-https
+  name: qwen4-https
 spec:
   baseURL: http://ollama.ollama.svc:11434/v1
   parentRefs:
@@ -12,16 +87,16 @@ spec:
     sectionName: https
   provider: Ollama
   match:
-    model: qwen38
+    model: qwen4
   policies:
     transformations:
     - field: model
-      expression: '"qwen3.8:27b"'
+      expression: '"qwen4:35b-a3b-nvfp4"'
 ---
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayModel
 metadata:
-  name: qwen38-http
+  name: qwen4-http
 spec:
   baseURL: http://ollama.ollama.svc:11434/v1
   parentRefs:
@@ -31,49 +106,12 @@ spec:
     sectionName: http
   provider: Ollama
   match:
-    model: qwen38
+    model: qwen4
   policies:
     transformations:
     - field: model
-      expression: '"qwen3.8:27b"'
+      expression: '"qwen4:35b-a3b-nvfp4"'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
-metadata:
-  name: qwen38mlx-https
-spec:
-  baseURL: http://ollama.ollama.svc:11434/v1
-  parentRefs:
-  - group: gateway.networking.k8s.io
-    kind: ListenerSet
-    name: agentgateway-proxy
-    sectionName: https
-  provider: Ollama
-  match:
-    model: qwen38mlx
-  policies:
-    transformations:
-    - field: model
-      expression: '"qwen3.8:27b-mlx"'
----
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
-metadata:
-  name: qwen38mlx-http
-spec:
-  baseURL: http://ollama.ollama.svc:11434/v1
-  parentRefs:
-  - group: gateway.networking.k8s.io
-    kind: ListenerSet
-    name: agentgateway-proxy
-    sectionName: http
-  provider: Ollama
-  match:
-    model: qwen38mlx
-  policies:
-    transformations:
-    - field: model
-      expression: '"qwen3.8:27b-mlx"'
 # apiVersion: gateway.networking.k8s.io/v1
 # kind: HTTPRoute
 # metadata:
