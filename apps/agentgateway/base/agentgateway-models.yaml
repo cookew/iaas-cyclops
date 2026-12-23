@@ -79,13 +79,13 @@ kind: AgentgatewayModel
 metadata:
   name: qwen4-https
 spec:
-  baseURL: http://ollama.ollama.svc:11434/v1
+  baseURL: http://vllm.vllm.svc:8000/v1
   parentRefs:
   - group: gateway.networking.k8s.io
     kind: ListenerSet
     name: agentgateway-proxy
     sectionName: https
-  provider: Ollama
+  provider: OpenAI
   match:
     model: qwen4
   policies:
@@ -98,13 +98,13 @@ kind: AgentgatewayModel
 metadata:
   name: qwen4-http
 spec:
-  baseURL: http://ollama.ollama.svc:11434/v1
+  baseURL: http://vllm.vllm.svc:8000/v1
   parentRefs:
   - group: gateway.networking.k8s.io
     kind: ListenerSet
     name: agentgateway-proxy
     sectionName: http
-  provider: Ollama
+  provider: OpenAI
   match:
     model: qwen4
   policies:
