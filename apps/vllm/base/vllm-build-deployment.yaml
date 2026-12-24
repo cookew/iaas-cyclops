@@ -1,0 +1,81 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: vllm-build
+  name: vllm-build
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: vllm-build
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: vllm-build
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - sleep
+        - infinity
+        image: vllm/vllm-openai:qwen4
+        imagePullPolicy: IfNotPresent
+        # livenessProbe:
+        #   httpGet:
+        #     path: /
+        #     port: 8000
+        #   initialDelaySeconds: 60
+        #   periodSeconds: 10
+        name: vllm
+        # ports:
+        # - containerPort: 8000
+        #   name: http
+        #   protocol: TCP
+        # readinessProbe:
+        #   httpGet:
+        #     path: /
+        #     port: 8000
+        #   initialDelaySeconds: 30
+        #   periodSeconds: 10
+        #   failureThreshold: 20
+        resources:
+          limits:
+        #     cpu: 12000m
+        #     memory: 128Gi
+            nvidia.com/gpu: "1"
+        #   requests:
+        #     cpu: 1200m
+        #     memory: 32Gi
+        # securityContext:
+        #   allowPrivilegeEscalation: false
+        #   capabilities:
+        #     drop:
+        #     - ALL
+        #   privileged: false
+        #   readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /root/.cache/huggingface
+          name: vllm-build-cache
+        - mountPath: /vllm-build
+          name: vllm-build
+      nodeSelector:
+        kubernetes.io/hostname: amd64-1
+      restartPolicy: Always
+      # securityContext:
+      #   fsGroup: 0
+      #   runAsGroup: 0
+      #   runAsUser: 0
+      #   runAsNonRoot: false
+      #   seccompProfile:
+      #     type: RuntimeDefault
+      terminationGracePeriodSeconds: 1
+      volumes:
+      - name: vllm-build
+        persistentVolumeClaim:
+          claimName: vllm-build
+      - name: vllm-build-cache
+        persistentVolumeClaim:
+          claimName: vllm-build-cache

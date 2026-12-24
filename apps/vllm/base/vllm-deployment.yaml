@@ -21,22 +21,55 @@ spec:
       - command:
         - vllm
         - serve
-        - unsloth/Qwen4-35B-A3B-GGUF:UD-Q3_K_XL
-        - --tokenizer Qwen/Qwen4-35B-A3B
-        - --gpu-memory-utilization=0.98
-        #- --dtype=auto
+        - /model
+        - --served-model-name
+        - qwen4
         - --trust-remote-code
+        - --tensor-parallel-size
+        - "1"
+        - --language-model-only
+        - --engram-config
+        - '{"cpu_offload":true}'
+        - --kv-cache-dtype
+        - fp8
+        - --attention-config.indexer_kv_dtype
+        - fp8
+        - --max-model-len
+        - auto
+        - --max-num-seqs
+        - "1"
+        - --max-num-batched-tokens
+        - "8192"
+        - --gpu-memory-utilization
+        - "0.98"
         - --enable-prefix-caching
-        - --tensor-parallel-size=1
-        - --max-model-len=auto
-        - --disable-flashinfer-autotune
-        - --kv-cache-dtype=fp8
-        - --attention-config.indexer_kv_dtype=fp8
         - --enable-auto-tool-choice
-        - --tool-call-parser=qwen4
-        - --reasoning-parser=qwen4
-        - --speculative-config={"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}
-        # - --allowed-origins '["*"]'
+        - --tool-call-parser
+        - qwen4
+        - --reasoning-parser
+        - qwen4
+        - --limit-mm-per-prompt
+        - '{"image":0,"video":0}'
+
+        # - sleep
+        # - infinity
+
+#        - unsloth/Qwen4-35B-A3B-GGUF:UD-Q3_K_XL
+#        - --tokenizer Qwen/Qwen4-35B-A3B
+#        - --gpu-memory-utilization=0.98
+#        #- --dtype=auto
+#        - --trust-remote-code
+#        - --enable-prefix-caching
+#        - --tensor-parallel-size=1
+#        - --max-model-len=auto
+#        - --disable-flashinfer-autotune
+#        - --kv-cache-dtype=fp8
+#        - --attention-config.indexer_kv_dtype=fp8
+#        - --enable-auto-tool-choice
+#        - --tool-call-parser=qwen4
+#        - --reasoning-parser=qwen4
+#        - --speculative-config={"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}
+#        # - --allowed-origins '["*"]'
         env:
         - name: VLLM_PORT
           value: "8000"
@@ -44,24 +77,24 @@ spec:
           value: "1"
         image: vllm/vllm-openai:qwen4
         imagePullPolicy: IfNotPresent
-        livenessProbe:
-          httpGet:
-            path: /
-            port: 8000
-          initialDelaySeconds: 60
-          periodSeconds: 10
+#        livenessProbe:
+#          httpGet:
+#            path: /
+#            port: 8000
+#          initialDelaySeconds: 60
+#          periodSeconds: 10
         name: vllm
         ports:
         - containerPort: 8000
           name: http
           protocol: TCP
-        readinessProbe:
-          httpGet:
-            path: /
-            port: 8000
-          initialDelaySeconds: 30
-          periodSeconds: 10
-          failureThreshold: 20
+#        readinessProbe:
+#          httpGet:
+#            path: /
+#            port: 8000
+#          initialDelaySeconds: 30
+#          periodSeconds: 10
+#          failureThreshold: 20
         resources:
           limits:
             cpu: 12000m
@@ -80,8 +113,12 @@ spec:
         volumeMounts:
         - mountPath: /root/.cache
           name: vllm-cache
-        - mountPath: /models
-          name: vllm-models
+        - mountPath: /root/.triton
+          name: vllm-triton
+        - mountPath: /root/.humming
+          name: vllm-humming
+        - mountPath: /model
+          name: vllm-model
         - mountPath: /root/.config
           name: root-config
         - mountPath: /tmp
@@ -96,6 +133,7 @@ spec:
         runAsNonRoot: false
         seccompProfile:
           type: RuntimeDefault
+      terminationGracePeriodSeconds: 5
       # tolerations:
       # - effect: NoSchedule
       #   key: nvidia.com/gpu
@@ -104,10 +142,17 @@ spec:
       - name: vllm-cache
         persistentVolumeClaim:
           claimName: vllm-cache
-      - name: vllm-models
-        persistentVolumeClaim:
-          claimName: vllm-models
       - name: root-config
         emptyDir: {}
       - name: tmp
         emptyDir: {}
+      - name: vllm-humming
+        emptyDir: {}
+      - name: vllm-triton
+        emptyDir: {}
+      - name: vllm-model
+        # persistentVolumeClaim:
+        #   claimName: vllm-models
+        image:
+          pullPolicy: IfNotPresent
+          reference: registry.wcooke.me:5000/qwen4-35b:w3a16
