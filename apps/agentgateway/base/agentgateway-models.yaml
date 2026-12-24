@@ -91,7 +91,7 @@ spec:
   policies:
     transformations:
     - field: model
-      expression: '"qwen4:35b-a3b-nvfp4"'
+      expression: '"qwen4"'
 ---
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayModel
@@ -110,7 +110,7 @@ spec:
   policies:
     transformations:
     - field: model
-      expression: '"qwen4:35b-a3b-nvfp4"'
+      expression: '"qwen4"'
 ---
 # apiVersion: gateway.networking.k8s.io/v1
 # kind: HTTPRoute
