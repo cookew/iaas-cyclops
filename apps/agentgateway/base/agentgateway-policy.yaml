@@ -1,0 +1,14 @@
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayPolicy
+metadata:
+  name: agentgateway-policy
+spec:
+  targetSelectors:
+  - group: agentgateway.dev
+    kind: AgentgatewayModel
+    matchLabels:
+      cors: allow-all
+  traffic:
+    cors:
+      allowOrigins:
+      - '*'

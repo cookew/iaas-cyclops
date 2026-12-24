@@ -78,6 +78,8 @@ apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayModel
 metadata:
   name: qwen4-https
+  labels:
+    cors: allow-all
 spec:
   baseURL: http://vllm.vllm.svc:8000/v1
   parentRefs:
@@ -97,6 +99,8 @@ apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayModel
 metadata:
   name: qwen4-http
+  labels:
+    cors: allow-all
 spec:
   baseURL: http://vllm.vllm.svc:8000/v1
   parentRefs:

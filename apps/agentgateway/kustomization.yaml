@@ -7,3 +7,4 @@ resources:
 - base/agentgateway-models.yaml
 - base/agentgateway-proxy-gatewayapi.yaml
 - base/agentgateway-proxy-parameters.yaml
+- base/agentgateway-policy.yaml
