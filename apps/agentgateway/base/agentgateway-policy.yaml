@@ -3,11 +3,10 @@ kind: AgentgatewayPolicy
 metadata:
   name: agentgateway-policy
 spec:
-  targetSelectors:
-  - group: agentgateway.dev
-    kind: AgentgatewayModel
-    matchLabels:
-      cors: allow-all
+  targetRefs:
+  - group: gateway.networking.k8s.io
+    kind: ListenerSet
+    name: agentgateway-proxy
   traffic:
     cors:
       allowOrigins:
