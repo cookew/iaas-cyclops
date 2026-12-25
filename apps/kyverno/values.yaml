@@ -4,9 +4,6 @@ openreports:
   enabled: true
   installCrds: true
 
-reportsServer:
-  enabled: true
-
 crds:
   reportsServer:
     enabled: true
