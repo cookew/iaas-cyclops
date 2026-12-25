@@ -1,0 +1,42 @@
+apiVersion: policies.kyverno.io/v1
+kind: MutatingPolicy
+metadata:
+  annotations:
+    policies.kyverno.io/category: Certificates
+    policies.kyverno.io/description: This policy ensures that certificates have a specified time length.
+    policies.kyverno.io/minversion: 1.20.0
+    policies.kyverno.io/severity: medium
+    policies.kyverno.io/subject: Certificate
+    policies.kyverno.io/title: Set Certificate Time Length
+  name: set-certificate-time-length
+spec:
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - cert-manager.io
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - certificates
+  matchConditions:
+  - name: needs-time-length
+    expression: |
+      !has(object.spec.duration)
+  mutations:
+  - patchType: ApplyConfiguration
+    applyConfiguration:
+      expression: |
+        Object{
+          spec: Object{
+            spec: Object{
+              duration: "960h"
+            }
+          }
+        }
+  # - patchType: JSONPatch
+  #   jsonPatch:
+  #     expression: |
+  #       [JSONPatch{op: "add", path: "/spec/duration", value: "960h"}]
