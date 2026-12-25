@@ -83,6 +83,15 @@ admissionController:
       name: kyverno-selfsigned-issuer
     size: 4048
   crdWatcher: true
+  rbac:
+    clusterRole:
+      extraResources:
+      - apiGroups:
+        - '*'
+        resources:
+        - '*'
+        verbs:
+        - '*'
   replicas: 3
   revisionHistoryLimit: 1
   serviceMonitor:
@@ -90,6 +99,15 @@ admissionController:
 
 backgroundController:
   crdWatcher: true
+  rbac:
+    clusterRole:
+      extraResources:
+      - apiGroups:
+        - '*'
+        resources:
+        - '*'
+        verbs:
+        - '*'
   replicas: 2
   revisionHistoryLimit: 1
   serviceMonitor:
@@ -118,6 +136,15 @@ cleanupController:
     enabled: true
 
 reportsController:
+  rbac:
+    clusterRole:
+      extraResources:
+      - apiGroups:
+        - '*'
+        resources:
+        - '*'
+        verbs:
+        - '*'
   replicas: 2
   revisionHistoryLimit: 1
   serviceMonitor:
