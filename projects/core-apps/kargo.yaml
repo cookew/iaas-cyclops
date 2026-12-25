@@ -10,6 +10,7 @@ spec:
     name: in-cluster
     namespace: kargo
   project: core
+  revisionHistoryLimit: 0
   sources:
   - repoURL: ghcr.io/akuity/kargo-charts
     chart: kargo

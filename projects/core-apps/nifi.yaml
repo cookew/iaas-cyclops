@@ -14,7 +14,6 @@ spec:
   sources:
   - chart: nifikop
     helm:
-      skipCrds: false
       valueFiles:
       - $config/apps/nifi/values.yaml
     repoURL: ghcr.io/konpyutaika/helm-charts
@@ -22,8 +21,7 @@ spec:
   - ref: config
     repoURL: git@github.com:cookew/iaas-cyclops.git
     targetRevision: main
-  - kustomize: {}
-    path: apps/nifi
+  - path: apps/nifi
     repoURL: git@github.com:cookew/iaas-cyclops.git
     targetRevision: main
   syncPolicy:
