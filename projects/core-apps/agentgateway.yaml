@@ -13,13 +13,10 @@ spec:
   revisionHistoryLimit: 0
   sources:
   - chart: agentgateway-crds
-    # helm:
-    #   skipCrds: false
     repoURL: cr.agentgateway.dev/charts
     targetRevision: v1.8.1
   - chart: agentgateway
     helm:
-      # skipCrds: false
       valueFiles:
       - $config/apps/agentgateway/values.yaml
     repoURL: cr.agentgateway.dev/charts
@@ -27,8 +24,7 @@ spec:
   - ref: config
     repoURL: git@github.com:cookew/iaas-cyclops.git
     targetRevision: main
-  - kustomize: {}
-    path: apps/agentgateway
+  - path: apps/agentgateway
     repoURL: git@github.com:cookew/iaas-cyclops.git
     targetRevision: main
   syncPolicy:
