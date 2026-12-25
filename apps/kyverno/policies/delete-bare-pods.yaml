@@ -22,5 +22,6 @@ spec:
       - pods
   conditions:
   - name: is-bare-pod
-    expression: "!has(object.metadata.ownerReferences) || size(object.metadata.ownerReferences) == 0"
+    expression: |
+      !has(object.metadata.ownerReferences) || size(object.metadata.ownerReferences) == 0
   schedule: "*/5 * * * *"

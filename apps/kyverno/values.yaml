@@ -103,6 +103,17 @@ cleanupController:
       kind: Issuer
       name: kyverno-cleanup-selfsigned-issuer
     size: 4096
+  rbac:
+    clusterRole:
+      extraResources:
+      - apiGroups:
+        - ''
+        resources:
+        - pods
+        verbs:
+        - delete
+        - list
+        - watch
   replicas: 2
   revisionHistoryLimit: 1
   serviceMonitor:
