@@ -80,6 +80,7 @@ features:
 admissionController:
   certManager:
     enabled: true
+    createSelfSignedIssuer: false
     issuerRef:
       kind: Issuer
       name: kyverno-selfsigned-issuer
@@ -100,6 +101,7 @@ backgroundController:
 cleanupController:
   certManager:
     enabled: true
+    createSelfSignedIssuer: false
     issuerRef:
       kind: Issuer
       name: kyverno-cleanup-selfsigned-issuer
