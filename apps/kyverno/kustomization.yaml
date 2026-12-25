@@ -5,12 +5,3 @@ namespace: kyverno
 
 resources:
 - base/kyverno-selfsigned-issuer.yaml
-
-# helmCharts:
-# - name: kyverno
-#   includeCRDs: true
-#   namespace: kyverno
-#   releaseName: kyverno
-#   repo: https://kyverno.github.io/kyverno
-#   valuesFile: values.yaml
-#   version: 3.10.0

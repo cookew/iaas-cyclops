@@ -67,6 +67,7 @@ extraObjects:
     annotations:
       argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
     name: hubble-oauth2-proxy
+    namespace: kube-system
   spec:
     commonName: hubble-oauth2-proxy
     dnsNames:
@@ -86,6 +87,7 @@ extraObjects:
     annotations:
       argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
     name: hubble
+    namespace: kube-system
   spec:
     deletionPolicy: Delete
     forProvider:
@@ -118,6 +120,7 @@ extraObjects:
       keycloak/realm: iaas
       keycloak/group-admins: ""
     name: hubble-admin
+    namespace: kube-system
   spec:
     deletionPolicy: Delete
     forProvider:
@@ -134,6 +137,7 @@ extraObjects:
     annotations:
       argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
     name: hubble-admins
+    namespace: kube-system
   spec:
     deletionPolicy: Delete
     forProvider:
@@ -148,6 +152,7 @@ extraObjects:
     annotations:
       argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
     name: hubble-roles
+    namespace: kube-system
   spec:
     deletionPolicy: Delete
     forProvider:
