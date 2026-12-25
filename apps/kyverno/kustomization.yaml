@@ -5,3 +5,4 @@ namespace: kyverno
 
 resources:
 - base/kyverno-selfsigned-issuer.yaml
+- policies/set-empty-namespace-psa-enforce-labels-to-restricted.yaml

@@ -1,15 +1,13 @@
-apiVersion: policies.kyverno.io/v1alpha1
+apiVersion: policies.kyverno.io/v1
 kind: MutatingPolicy
 metadata:
   annotations:
-    policies.kyverno.io/category: Pod Security Admission
+    policies.kyverno.io/category: Pod Security
     policies.kyverno.io/description: Pod Security Admission (PSA) can be controlled via the assignment of labels at the Namespace level which define the Pod Security Standard (PSS) profile in use and the action to take. If not using a cluster-wide configuration via an AdmissionConfiguration file, Namespaces must be explicitly labeled. This policy assigns the labels `pod-security.kubernetes.io/enforce=baseline` and `pod-security.kubernetes.io/warn=restricted` to all new Namespaces if those labels are not included.
     policies.kyverno.io/minversion: 1.20.0
     policies.kyverno.io/severity: medium
     policies.kyverno.io/subject: Namespace
     policies.kyverno.io/title: Add PSA Labels
-    kyverno.io/kubernetes-version: "1.24"
-    kyverno.io/kyverno-version: 1.7.1
   name: set-empty-namespace-psa-enforce-labels-to-restricted
 spec:
   matchConstraints:
@@ -19,6 +17,7 @@ spec:
       apiVersions:
       - v1
       operations:
+      - CREATE
       - UPDATE
       resources:
       - namespaces
@@ -27,12 +26,6 @@ spec:
     expression: |
       !has(object.metadata.labels) ||
       !object.metadata.labels.exists(k, k == 'pod-security.kubernetes.io/enforce')
-  # variables:
-  # - name: enforceValue
-  #   expression: |
-  #     has(object.metadata.labels) &&
-  #     object.metadata.labels.exists(k, k == 'pod-security.kubernetes.io/enforce') ?
-  #     object.metadata.labels['pod-security.kubernetes.io/enforce'] : 'restricted'
   mutations:
   - patchType: ApplyConfiguration
     applyConfiguration:
