@@ -13,13 +13,13 @@ spec:
   revisionHistoryLimit: 0
   sources:
   - chart: agentgateway-crds
-    helm:
-      skipCrds: false
+    # helm:
+    #   skipCrds: false
     repoURL: cr.agentgateway.dev/charts
     targetRevision: v1.8.1
   - chart: agentgateway
     helm:
-      skipCrds: false
+      # skipCrds: false
       valueFiles:
       - $config/apps/agentgateway/values.yaml
     repoURL: cr.agentgateway.dev/charts
