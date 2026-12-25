@@ -36,6 +36,8 @@ spec:
       - kube-prometheus-stack-kube-prometheus-operator-webhook
       - kube-prometheus-stack-operator
       - kube-prometheus-stack-operator-webhook
+      - "kyverno-cleanup-controller.*"
+      - "kyverno-svc.*"
       - mattermost
       - rook-ceph-rgw-ceph-objectstore
       - rook-ceph-rgw-ceph-objectstore.rook-ceph-cluster
