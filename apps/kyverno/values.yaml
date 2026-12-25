@@ -80,6 +80,8 @@ features:
 admissionController:
   certManager:
     enabled: true
+    issuerRef:
+      kind: Issuer
     size: 4048
   crdWatcher: true
   replicas: 3
@@ -97,6 +99,8 @@ backgroundController:
 cleanupController:
   certManager:
     enabled: true
+    issuerRef:
+      kind: Issuer
     size: 4096
   replicas: 2
   revisionHistoryLimit: 1
