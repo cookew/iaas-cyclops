@@ -82,6 +82,7 @@ admissionController:
     enabled: true
     issuerRef:
       kind: Issuer
+      name: kyverno-selfsigned-issuer
     size: 4048
   crdWatcher: true
   replicas: 3
@@ -101,6 +102,7 @@ cleanupController:
     enabled: true
     issuerRef:
       kind: Issuer
+      name: kyverno-cleanup-selfsigned-issuer
     size: 4096
   replicas: 2
   revisionHistoryLimit: 1

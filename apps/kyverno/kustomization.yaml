@@ -3,8 +3,8 @@ kind: Kustomization
 
 namespace: kyverno
 
-# resources:
-# - base/
+resources:
+- base/kyverno-selfsigned-issuer.yaml
 
 # helmCharts:
 # - name: kyverno

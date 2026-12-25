@@ -36,14 +36,6 @@ spec:
       - kube-prometheus-stack-kube-prometheus-operator-webhook
       - kube-prometheus-stack-operator
       - kube-prometheus-stack-operator-webhook
-      - kyverno-cleanup-controller
-      - kyverno-cleanup-controller.kyverno
-      - kyverno-cleanup-controller.kyverno.svc
-      - kyverno-cleanup-controller.kyverno.svc.cluster.local
-      - kyverno-svc
-      - kyverno-svc.kyverno
-      - kyverno-svc.kyverno.svc
-      - kyverno-svc.kyverno.svc.cluster.local
       - mattermost
       - rook-ceph-rgw-ceph-objectstore
       - rook-ceph-rgw-ceph-objectstore.rook-ceph-cluster
@@ -151,6 +143,62 @@ spec:
     issuerRef:
       group: cert-manager.io
       kind: Issuer
+# ---
+# apiVersion: policy.cert-manager.io/v1alpha1
+# kind: CertificateRequestPolicy
+# metadata:
+#   name: kyverno-cluster
+# spec:
+#   allowed:
+#     commonName:
+#       required: false
+#       value: "*"
+#     dnsNames:
+#       required: false
+#       values:
+#       - "*"
+#     isCA: true
+#     subject:
+#       organizationalUnits:
+#         required: false
+#         values:
+#         - '*'
+#       organizations:
+#         required: false
+#         values:
+#         - '*'
+#     uris:
+#       required: false
+#       values:
+#       - "*"
+#     usages:
+#     - any
+#     - cert sign
+#     - client auth
+#     - code signing
+#     - content commitment
+#     - crl sign
+#     - data encipherment
+#     - decipher only
+#     - digital signature
+#     - email protection
+#     - encipher only
+#     - ipsec end system
+#     - ipsec tunnel
+#     - ipsec user
+#     - key agreement
+#     - key encipherment
+#     - microsoft sgc
+#     - netscape sgc
+#     - ocsp signing
+#     - s/mime
+#     - server auth
+#     - signing
+#     - timestamping
+#   selector:
+#     issuerRef:
+#       group: cert-manager.io
+#       kind: Issuer
 # ---
 # # https://github.com/cert-manager/approver-policy/blob/main/docs/examples/default-deny-all.yaml
 
