@@ -16,7 +16,6 @@ spec:
   sources:
   - chart: kyverno
     helm:
-      # skipCrds: false
       valueFiles:
       - $config/apps/kyverno/values.yaml
     repoURL: https://kyverno.github.io/kyverno
@@ -24,7 +23,6 @@ spec:
   - ref: config
     repoURL: git@github.com:cookew/iaas-cyclops.git
     targetRevision: main
-#  - kustomize: {}
   - path: apps/kyverno
     repoURL: git@github.com:cookew/iaas-cyclops.git
     targetRevision: main
