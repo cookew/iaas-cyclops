@@ -166,7 +166,7 @@ spec:
             command:
             - /bin/bash
             - -c
-            image: quay.io/cookewe/repo-sync/rocky-iso-sync:latest
+            image: quay.io/cookewe/repo-sync/iso-tools:latest
             imagePullPolicy: Always
             # livenessProbe:
             #   httpGet:
