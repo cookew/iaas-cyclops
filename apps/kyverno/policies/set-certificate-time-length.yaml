@@ -30,10 +30,8 @@ spec:
     applyConfiguration:
       expression: |
         Object{
-          spec: Object{
-            spec: Object{
-              duration: "960h"
-            }
+          spec: Object.spec{
+            duration: "960h"
           }
         }
   # - patchType: JSONPatch

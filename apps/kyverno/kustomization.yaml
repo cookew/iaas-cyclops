@@ -5,5 +5,6 @@ namespace: kyverno
 
 resources:
 - base/kyverno-selfsigned-issuer.yaml
+- policies/delete-bare-pods.yaml
 - policies/set-certificate-time-length.yaml
 - policies/set-empty-namespace-psa-enforce-labels-to-restricted.yaml
